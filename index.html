@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="BookNest — A curated online editorial bookstore offering handpicked editions across Programming, Technology, Fiction, Business, Self Development, Mystery, and Science."
+  />
+  <title>BookNest — Stories Worth Keeping | Curated Online Bookstore</title>
+
+  <!-- Editorial Typography with Graceful System Fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar" id="announcement-bar" role="region" aria-label="Store announcements">
+    <div class="container announcement-inner">
+      <p class="announcement-text">
+        <span class="announcement-badge">Editorial Edit</span>
+        Complimentary archival delivery on orders over <strong>$40</strong> &middot; Save up to 25% on curated hardcovers
+      </p>
+      <button
+        type="button"
+        class="announcement-close"
+        id="dismiss-announcement"
+        aria-label="Dismiss announcement"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Sticky Header & Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-logo" aria-label="BookNest Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <path d="M5 7.5C5 6.12 6.12 5 7.5 5H15v21.5c-2.2-1.35-5.3-1.7-10-.8V7.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M27 7.5C27 6.12 25.88 5 24.5 5H17v21.5c2.2-1.35 5.3-1.7 10-.8V7.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M16 5v21.5" stroke="#C5A059" stroke-width="1.8" stroke-linecap="round" />
+            <circle cx="16" cy="28" r="1.5" fill="#C5A059" />
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-name">BookNest</span>
+          <span class="brand-tagline">Curated Press</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#explore" class="nav-link">Explore Books</a></li>
+          <li><a href="#categories" class="nav-link">Categories</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="header-search-btn"
+          aria-label="Search books"
+          aria-expanded="false"
+          aria-controls="header-search-panel"
+          title="Search books"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Toggle dark mode"
+          aria-pressed="false"
+          title="Switch theme"
+        >
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <a
+          href="#wishlist"
+          class="icon-btn badge-btn"
+          id="header-wishlist-btn"
+          aria-label="View wishlist"
+          title="Wishlist"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke-linejoin="round" />
+          </svg>
+          <span class="count-badge" id="wishlist-count" aria-live="polite">0</span>
+        </a>
+
+        <button
+          type="button"
+          class="icon-btn badge-btn"
+          id="header-cart-btn"
+          aria-label="Open shopping cart"
+          aria-haspopup="dialog"
+          aria-controls="cart-drawer"
+          title="Shopping Cart"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" stroke-linejoin="round" />
+            <path d="M3 6h18M16 10a4 4 0 0 1-8 0" stroke-linecap="round" />
+          </svg>
+          <span class="count-badge" id="cart-count" aria-live="polite">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Header Search Bar -->
+    <div class="header-search-panel" id="header-search-panel" hidden>
+      <div class="container">
+        <form class="header-search-form" id="header-search-form" role="search">
+          <label for="header-search-input" class="sr-only">Search books by title or author</label>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+          </svg>
+          <input
+            type="search"
+            id="header-search-input"
+            placeholder="Search by book title or author (e.g. Elena Vance, Architecture)..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-primary btn-sm">Find Books</button>
+          <button type="button" class="icon-btn" id="close-header-search" aria-label="Close search bar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="drawer-backdrop" id="mobile-nav-backdrop" hidden></div>
+  <aside
+    class="mobile-nav-drawer"
+    id="mobile-nav-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Mobile Navigation"
+    hidden
+  >
+    <div class="mobile-nav-header">
+      <span class="brand-name">BookNest</span>
+      <button type="button" class="icon-btn" id="close-mobile-menu" aria-label="Close navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+    <nav aria-label="Mobile Menu Links">
+      <ul class="mobile-nav-list">
+        <li><a href="#home" class="mobile-nav-link">Home</a></li>
+        <li><a href="#explore" class="mobile-nav-link">Explore Books</a></li>
+        <li><a href="#bestsellers" class="mobile-nav-link">Bestsellers</a></li>
+        <li><a href="#new-arrivals" class="mobile-nav-link">New Arrivals</a></li>
+        <li><a href="#categories" class="mobile-nav-link">Categories</a></li>
+        <li><a href="#wishlist" class="mobile-nav-link">Wishlist</a></li>
+        <li><a href="#about" class="mobile-nav-link">About BookNest</a></li>
+      </ul>
+    </nav>
+    <div class="mobile-nav-footer">
+      <p>Independent editorial editions, shipped worldwide with archival care.</p>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero-section" id="home" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <span class="eyebrow">Curated Independent Bookstore</span>
+          <h1 class="hero-title" id="hero-title">Stories Worth Keeping.</h1>
+          <p class="hero-subtitle">Discover your next favorite book.</p>
+          <p class="hero-description">
+            Thoughtfully selected editions across literature, systems engineering, design, and science &mdash;
+            crafted for readers who still believe in the quiet weight of a remarkable volume.
+          </p>
+          <div class="hero-actions">
+            <a href="#explore" class="btn btn-primary btn-lg">
+              Explore Collection
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <button type="button" class="btn btn-outline btn-lg" id="hero-featured-btn">
+              Inspect Featured Edition
+            </button>
+          </div>
+          <dl class="hero-metrics">
+            <div class="metric-item">
+              <dt>Curated Titles</dt>
+              <dd>18+ Editions</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Reader Rating</dt>
+              <dd>4.8 / 5.0</dd>
+            </div>
+            <div class="metric-item">
+              <dt>Genres</dt>
+              <dd>7 Collections</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-artwork reveal">
+          <div class="hero-artwork-frame">
+            <img
+              src="assets/images/hero-featured.svg"
+              alt="BookNest featured hardcover collection featuring The Glass Cartographer, Deep Attention, and Designing Humane Interfaces"
+              width="560"
+              height="480"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bestselling Books Section -->
+    <section class="section-block" id="bestsellers" aria-labelledby="bestsellers-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-eyebrow">Reader Favorites</span>
+            <h2 class="section-title" id="bestsellers-heading">Bestselling Books</h2>
+          </div>
+          <a href="#explore" class="section-link" data-sort-jump="popular">
+            View Full Collection
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+        <div class="books-grid books-grid-featured" id="bestsellers-grid"></div>
+      </div>
+    </section>
+
+    <!-- Explore Categories Section -->
+    <section class="section-block section-tinted" id="categories" aria-labelledby="categories-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-eyebrow">Browse by Subject</span>
+            <h2 class="section-title" id="categories-heading">Explore Categories</h2>
+          </div>
+          <p class="section-subtitle">Select any shelf to filter the BookNest catalog below.</p>
+        </div>
+        <div class="categories-grid" id="categories-grid"></div>
+      </div>
+    </section>
+
+    <!-- New Arrivals Section -->
+    <section class="section-block" id="new-arrivals" aria-labelledby="new-arrivals-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-eyebrow">Fresh on the Shelves</span>
+            <h2 class="section-title" id="new-arrivals-heading">New Arrivals</h2>
+          </div>
+          <a href="#explore" class="section-link" data-sort-jump="newest">
+            Sort by Newest
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+        <div class="books-grid books-grid-featured" id="new-arrivals-grid"></div>
+      </div>
+    </section>
+
+    <!-- Promotional Editorial Banner -->
+    <section class="section-block promo-section" aria-labelledby="promo-heading">
+      <div class="container">
+        <div class="promo-banner reveal">
+          <div class="promo-content">
+            <span class="promo-tag">Seasonal Collector&rsquo;s Offer</span>
+            <h2 class="promo-title" id="promo-heading">Build Your Quiet Hours Library</h2>
+            <p class="promo-copy">
+              Enjoy curated savings across every edition in our collection, plus complimentary archival wrapping and express shipping on orders over $40.
+            </p>
+            <div class="promo-actions">
+              <a href="#explore" class="btn btn-gold btn-lg" id="promo-cta-btn">Browse All Editions</a>
+              <span class="promo-note">No code required &middot; Applied automatically</span>
+            </div>
+          </div>
+          <div class="promo-aside" aria-hidden="true">
+            <div class="promo-stat-card">
+              <span class="promo-stat-value">Up to 28%</span>
+              <span class="promo-stat-label">Curated Edition Savings</span>
+            </div>
+            <div class="promo-stat-card">
+              <span class="promo-stat-value">Free $40+</span>
+              <span class="promo-stat-label">Archival Delivery</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Explore Books / Full Interactive Catalog -->
+    <section class="section-block" id="explore" aria-labelledby="explore-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-eyebrow">Complete Library</span>
+            <h2 class="section-title" id="explore-heading">Explore Books</h2>
+          </div>
+          <p class="results-counter" id="results-count" aria-live="polite">Showing 18 books</p>
+        </div>
+
+        <!-- Catalog Controls: Search & Sort -->
+        <div class="catalog-toolbar reveal">
+          <div class="search-field-wrap">
+            <svg class="search-field-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+            </svg>
+            <label for="catalog-search" class="sr-only">Search catalog by title or author</label>
+            <input
+              type="search"
+              id="catalog-search"
+              class="catalog-search-input"
+              placeholder="Search by book title or author..."
+              autocomplete="off"
+            />
+            <button
+              type="button"
+              class="clear-input-btn"
+              id="clear-search-btn"
+              aria-label="Clear search query"
+              hidden
+            >
+              Clear
+            </button>
+          </div>
+
+          <div class="sort-field-wrap">
+            <label for="catalog-sort" class="sort-label">Sort by</label>
+            <select id="catalog-sort" class="catalog-sort-select">
+              <option value="popular">Popular &amp; Bestsellers</option>
+              <option value="newest">Newest Arrivals</option>
+              <option value="rating-desc">Highest Rated</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="filter-pills" id="category-filters" role="group" aria-label="Filter books by category"></div>
+
+        <!-- Loading Skeleton (shown briefly on filter transitions) -->
+        <div class="books-grid catalog-skeleton" id="catalog-skeleton" hidden aria-hidden="true">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+
+        <!-- Dynamic Catalog Grid -->
+        <div class="books-grid" id="catalog-grid"></div>
+
+        <!-- Empty Search Results UI -->
+        <div class="empty-state" id="empty-search-state" hidden>
+          <div class="empty-state-icon" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5M8 11h6" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>No matching books found</h3>
+          <p>We couldn&rsquo;t find any titles or authors matching your current filter. Try another keyword or view all shelves.</p>
+          <button type="button" class="btn btn-primary" id="reset-filters-btn">Reset All Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wishlist Section -->
+    <section class="section-block section-tinted" id="wishlist" aria-labelledby="wishlist-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-eyebrow">Saved Reading List</span>
+            <h2 class="section-title" id="wishlist-heading">Your Wishlist</h2>
+          </div>
+          <div class="wishlist-header-actions">
+            <span class="wishlist-summary-pill" id="wishlist-summary-pill">0 saved</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="clear-wishlist-btn" hidden>
+              Clear Wishlist
+            </button>
+          </div>
+        </div>
+
+        <div class="books-grid" id="wishlist-grid"></div>
+
+        <div class="empty-state empty-state-compact" id="empty-wishlist-state">
+          <div class="empty-state-icon" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3>Your wishlist is waiting for its first story</h3>
+          <p>Tap the heart icon on any book to keep a personal reading list synced across visits.</p>
+          <a href="#explore" class="btn btn-outline">Discover Books</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Benefits Section -->
+    <section class="section-block" id="benefits" aria-labelledby="benefits-heading">
+      <div class="container">
+        <div class="section-header section-header-centered reveal">
+          <span class="section-eyebrow">The BookNest Standard</span>
+          <h2 class="section-title" id="benefits-heading">Why Readers Choose BookNest</h2>
+        </div>
+
+        <div class="benefits-grid">
+          <article class="benefit-card reveal">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke-linecap="round" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Editorial Curation</h3>
+            <p>Every title is hand-reviewed by our editors for lasting literary, technical, or intellectual value.</p>
+          </article>
+
+          <article class="benefit-card reveal">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" stroke-linejoin="round" />
+                <path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Archival Packaging</h3>
+            <p>Reinforced corner-safe sleeves and acid-free wraps ensure every spine arrives crisp and uncreased.</p>
+          </article>
+
+          <article class="benefit-card reveal">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="1" y="3" width="15" height="13" rx="1" />
+                <path d="M16 8h4l3 3v5h-7V8z" stroke-linejoin="round" />
+                <circle cx="5.5" cy="18.5" r="2.5" />
+                <circle cx="18.5" cy="18.5" r="2.5" />
+              </svg>
+            </div>
+            <h3>Complimentary Shipping</h3>
+            <p>Free tracked courier delivery on every order of $40 or more, with transparent flat-rate dispatch below.</p>
+          </article>
+
+          <article class="benefit-card reveal">
+            <div class="benefit-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-linejoin="round" />
+                <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>30-Day Reader Guarantee</h3>
+            <p>If an edition falls short of expectations, return it unread within 30 days for a seamless exchange.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About BookNest Section -->
+    <section class="section-block section-tinted" id="about" aria-labelledby="about-heading">
+      <div class="container about-grid">
+        <div class="about-editorial reveal">
+          <span class="section-eyebrow">Our Philosophy</span>
+          <h2 class="section-title" id="about-heading">Built for Slow Reading in a Fast World</h2>
+          <p>
+            BookNest began as a quiet reading room dedicated to books that reward deep focus &mdash; from foundational software architecture and humane technology to atmospheric fiction and natural history.
+          </p>
+          <p>
+            Rather than overwhelming readers with endless algorithmic clutter, we maintain a tight, thoughtfully annotated collection where every cover, synopsis, and edition earns its place on the shelf.
+          </p>
+          <div class="about-pillars">
+            <div>
+              <strong>Independent Voices</strong>
+              <span>Celebrating debut novelists alongside seasoned engineers and researchers.</span>
+            </div>
+            <div>
+              <strong>Thoughtful Craft</strong>
+              <span>Clean typography, archival paper standards, and honest editorial notes.</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="about-card reveal" aria-label="BookNest Curatorial Highlights">
+          <blockquote class="about-quote">
+            &ldquo;A room without books is like a body without a soul &mdash; and a carefully chosen library is the quietest luxury a home can hold.&rdquo;
+          </blockquote>
+          <p class="about-quote-attr">&mdash; BookNest Editorial Desk</p>
+          <hr class="about-divider" />
+          <ul class="about-list">
+            <li><span>100%</span> Curated hardcover &amp; trade editions</li>
+            <li><span>7</span> Dedicated subject shelves</li>
+            <li><span>Local</span> Instant wishlist &amp; cart memory</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Newsletter Subscription UI -->
+    <section class="section-block" id="newsletter" aria-labelledby="newsletter-heading">
+      <div class="container">
+        <div class="newsletter-box reveal">
+          <div class="newsletter-copy">
+            <span class="section-eyebrow">The Sunday Dispatch</span>
+            <h2 class="section-title" id="newsletter-heading">Notes on New Editions &amp; Essays</h2>
+            <p>Receive our monthly reading letter featuring newly arrived titles, author notes, and seasonal library picks. Zero spam.</p>
+          </div>
+          <form class="newsletter-form" id="newsletter-form" novalidate>
+            <div class="newsletter-input-group">
+              <label for="newsletter-email" class="sr-only">Email address</label>
+              <input
+                type="email"
+                id="newsletter-email"
+                placeholder="Enter your email address"
+                required
+                aria-describedby="newsletter-error"
+              />
+              <button type="submit" class="btn btn-primary">Subscribe</button>
+            </div>
+            <p class="form-error" id="newsletter-error" role="alert" hidden></p>
+            <p class="newsletter-success" id="newsletter-feedback" role="status" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Professional Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand-logo footer-logo" aria-label="BookNest Top">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+              <path d="M5 7.5C5 6.12 6.12 5 7.5 5H15v21.5c-2.2-1.35-5.3-1.7-10-.8V7.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+              <path d="M27 7.5C27 6.12 25.88 5 24.5 5H17v21.5c2.2-1.35 5.3-1.7 10-.8V7.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+              <path d="M16 5v21.5" stroke="#C5A059" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-name">BookNest</span>
+        </a>
+        <p class="footer-about">
+          An editorial online bookstore celebrating enduring stories, sharp technical craft, and thoughtful design.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Navigation</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#bestsellers">Bestsellers</a></li>
+          <li><a href="#new-arrivals">New Arrivals</a></li>
+          <li><a href="#explore">Explore Books</a></li>
+          <li><a href="#wishlist">Wishlist</a></li>
+          <li><a href="#about">About BookNest</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Shelves</h3>
+        <ul id="footer-category-links">
+          <li><a href="#explore" data-footer-category="Programming">Programming</a></li>
+          <li><a href="#explore" data-footer-category="Technology">Technology</a></li>
+          <li><a href="#explore" data-footer-category="Fiction">Fiction</a></li>
+          <li><a href="#explore" data-footer-category="Business">Business</a></li>
+          <li><a href="#explore" data-footer-category="Self Development">Self Development</a></li>
+          <li><a href="#explore" data-footer-category="Mystery">Mystery</a></li>
+          <li><a href="#explore" data-footer-category="Science">Science</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Reader Support</h3>
+        <ul>
+          <li><a href="#benefits">Shipping &amp; Delivery</a></li>
+          <li><a href="#benefits">30-Day Returns</a></li>
+          <li><a href="#newsletter">Editorial Newsletter</a></li>
+          <li><span>concierge@booknest.example</span></li>
+          <li><span class="footer-demo-note">Frontend Portfolio Demo Store</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="footer-year">2026</span> BookNest Curated Press. All rights reserved.</p>
+      <p>Crafted with HTML5, CSS3 &amp; Vanilla JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- Book Details Modal -->
+  <div
+    class="modal-overlay"
+    id="book-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-book-title"
+    hidden
+  >
+    <div class="modal-dialog modal-book-dialog">
+      <button type="button" class="modal-close-btn" id="close-book-modal" aria-label="Close book details">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+        </svg>
+      </button>
+      <div class="modal-book-body" id="modal-book-content"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
+  <aside
+    class="cart-drawer"
+    id="cart-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cart-drawer-title"
+    hidden
+  >
+    <div class="cart-drawer-header">
+      <div>
+        <h2 id="cart-drawer-title">Your Reading Bag</h2>
+        <p class="cart-drawer-subtitle" id="cart-items-label">0 items</p>
+      </div>
+      <button type="button" class="icon-btn" id="close-cart-btn" aria-label="Close shopping cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="cart-shipping-bar" id="cart-shipping-bar">
+      <p id="cart-shipping-text">Add $40.00 more for complimentary archival shipping.</p>
+      <div class="shipping-progress-track" aria-hidden="true">
+        <div class="shipping-progress-fill" id="shipping-progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="cart-drawer-body">
+      <div class="cart-items-list" id="cart-items-list"></div>
+
+      <div class="empty-state empty-cart-state" id="empty-cart-state">
+        <div class="empty-state-icon" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" stroke-linejoin="round" />
+            <path d="M3 6h18M16 10a4 4 0 0 1-8 0" stroke-linecap="round" />
+          </svg>
+        </div>
+        <h3>Your reading bag is empty</h3>
+        <p>Explore our curated shelves and add your next favorite book to begin.</p>
+        <button type="button" class="btn btn-primary" id="empty-cart-explore-btn">Explore Collection</button>
+      </div>
+    </div>
+
+    <div class="cart-drawer-footer" id="cart-drawer-footer">
+      <div class="cart-totals">
+        <div class="cart-total-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div class="cart-total-row">
+          <span>Shipping</span>
+          <span id="cart-shipping">$0.00</span>
+        </div>
+        <div class="cart-total-row cart-grand-total">
+          <span>Total</span>
+          <strong id="cart-total">$0.00</strong>
+        </div>
+      </div>
+      <div class="cart-footer-actions">
+        <button type="button" class="btn btn-primary btn-block" id="proceed-checkout-btn">
+          Proceed to Demo Checkout
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm btn-block" id="clear-cart-btn">
+          Clear Bag
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Demo Checkout Modal -->
+  <div
+    class="modal-overlay"
+    id="checkout-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="checkout-modal-title"
+    hidden
+  >
+    <div class="modal-dialog modal-checkout-dialog">
+      <button type="button" class="modal-close-btn" id="close-checkout-modal" aria-label="Close checkout">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <!-- Checkout Form View -->
+      <div id="checkout-form-view">
+        <div class="checkout-header">
+          <span class="demo-badge">Demo Checkout</span>
+          <h2 id="checkout-modal-title">Complete Your Demo Order</h2>
+          <p class="demo-disclaimer">
+            Frontend demonstration only &mdash; no real payment details are collected, stored, or processed.
+          </p>
+        </div>
+
+        <div class="checkout-layout">
+          <form id="checkout-form" class="checkout-form" novalidate>
+            <div class="form-field">
+              <label for="checkout-name">Customer Name <span aria-hidden="true">*</span></label>
+              <input type="text" id="checkout-name" name="name" placeholder="e.g. Clara Vance" required autocomplete="name" />
+              <span class="field-error" id="error-checkout-name" role="alert"></span>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="checkout-email">Email Address <span aria-hidden="true">*</span></label>
+                <input type="email" id="checkout-email" name="email" placeholder="clara@example.com" required autocomplete="email" />
+                <span class="field-error" id="error-checkout-email" role="alert"></span>
+              </div>
+              <div class="form-field">
+                <label for="checkout-phone">Phone Number <span aria-hidden="true">*</span></label>
+                <input type="tel" id="checkout-phone" name="phone" placeholder="+1 (555) 234-5678" required autocomplete="tel" />
+                <span class="field-error" id="error-checkout-phone" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="checkout-address">Delivery Address <span aria-hidden="true">*</span></label>
+              <textarea
+                id="checkout-address"
+                name="address"
+                rows="3"
+                placeholder="Street address, apartment/suite, city, state &amp; postal code"
+                required
+                autocomplete="street-address"
+              ></textarea>
+              <span class="field-error" id="error-checkout-address" role="alert"></span>
+            </div>
+
+            <div class="checkout-demo-note">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 16v-4M12 8h.01" stroke-linecap="round" />
+              </svg>
+              <span>Simulated Order: Clicking &ldquo;Place Order&rdquo; validates your delivery details and generates a local confirmation receipt.</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="place-order-btn">
+              Place Order (Demo)
+            </button>
+          </form>
+
+          <aside class="checkout-summary" aria-label="Order Summary">
+            <h3>Order Summary</h3>
+            <ul class="checkout-summary-list" id="checkout-summary-list"></ul>
+            <div class="checkout-summary-totals">
+              <div class="cart-total-row">
+                <span>Subtotal</span>
+                <span id="checkout-subtotal">$0.00</span>
+              </div>
+              <div class="cart-total-row">
+                <span>Archival Shipping</span>
+                <span id="checkout-shipping">$0.00</span>
+              </div>
+              <div class="cart-total-row cart-grand-total">
+                <span>Total Amount</span>
+                <strong id="checkout-total">$0.00</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Order Success Confirmation View -->
+      <div class="checkout-success-view" id="checkout-success-view" hidden>
+        <div class="success-icon-ring" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <span class="demo-badge">Demo Order Confirmed</span>
+        <h2>Thank You for Your Order</h2>
+        <p class="success-subtitle">
+          Your simulated order <strong id="confirmed-order-id">#BN-0000</strong> has been recorded locally.
+        </p>
+        <div class="confirmation-card" id="confirmation-details"></div>
+        <button type="button" class="btn btn-primary btn-lg" id="continue-shopping-btn">
+          Continue Exploring Books
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Region -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Back-to-Top Button -->
+  <button
+    type="button"
+    class="back-to-top"
+    id="back-to-top"
+    aria-label="Scroll back to top"
+    hidden
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M18 15l-6-6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
