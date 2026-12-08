@@ -47,6 +47,24 @@ BookNest/
 
 ---
 
+## Demo Notice
+
+All checkout and newsletter forms run entirely in the browser for portfolio demonstration purposes.
+
+---
+
+## 🌐 Live Demo
+
+🚀 **[Visit BookNest Website](https://satyampandey912111-code.github.io/BookNest/)**
+
+Explore the live bookstore experience.
+
+---
+
+## How to Run
+
+1. Open the `BookNest` folder in Visual Studio Code.
+
 ## How to Run
 
 1. Open the `BookNest` folder in **Visual Studio Code**.
