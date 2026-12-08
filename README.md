@@ -46,11 +46,6 @@ BookNest/
 ```
 
 ---
-
-## Demo Notice
-
-All checkout and newsletter forms run entirely in the browser for portfolio demonstration purposes.
-
 ---
 
 ## 🌐 Live Demo
